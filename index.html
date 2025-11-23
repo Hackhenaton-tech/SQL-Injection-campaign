@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test SQL Injection - GitHub Pages</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧪 Test d'Injection SQL</h1>
+            <p>Site statique pour comprendre et tester les vulnérabilités SQL Injection</p>
+        </header>
+
+        <div class="warning">
+            <strong>⚠️ Attention :</strong> Ce site simule des vulnérabilités pour l'apprentissage.
+            Ne l'utilisez pas sur de vrais systèmes.
+        </div>
+
+        <div class="cards">
+            <div class="card vulnerable">
+                <h2>🚨 Version Vulnérable</h2>
+                <p>Formulaire simulant une vulnérabilité SQL Injection classique</p>
+                <ul>
+                    <li>Requêtes SQL concaténées directement</li>
+                    <li>Pas de validation des entrées</li>
+                    <li>Simulation côté client</li>
+                </ul>
+                <a href="vulnerable-login.html" class="btn btn-danger">Tester les injections</a>
+            </div>
+
+            <div class="card secure">
+                <h2>✅ Version Sécurisée</h2>
+                <p>Formulaire avec protection contre les injections</p>
+                <ul>
+                    <li>Validation des entrées</li>
+                    <li>Échappement des caractères spéciaux</li>
+                    <li>Messages d'erreur génériques</li>
+                </ul>
+                <a href="secure-login.html" class="btn btn-success">Voir les protections</a>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>🎯 Exemples d'Injection SQL à Tester</h3>
+            <div class="examples">
+                <div class="example">
+                    <h4>Bypass d'authentification :</h4>
+                    <code>' OR '1'='1</code>
+                    <p>Permet de se connecter sans mot de passe valide</p>
+                </div>
+                
+                <div class="example">
+                    <h4>Commentaire SQL :</h4>
+                    <code>admin' -- </code>
+                    <p>Ignore le reste de la requête après le commentaire</p>
+                </div>
+                
+                <div class="example">
+                    <h4>Union Attack :</h4>
+                    <code>' UNION SELECT 1,2,3 -- </code>
+                    <p>Injecte une requête UNION pour récupérer des données</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>🔬 <strong>Objectif pédagogique :</strong> Comprendre les vulnérabilités SQL Injection et comment les prévenir</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simulation basique pour montrer le concept
+        console.log("Site de test SQL Injection chargé");
+    </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Vulnérable - SQL Injection Test</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚨 Login Vulnérable aux Injections SQL</h1>
+            <a href="index.html" class="back-btn">← Retour à l'accueil</a>
+        </header>
+
+        <div class="login-container">
+            <div class="simulation">
+                <h3>🔍 Simulation de la requête SQL :</h3>
+                <code id="sqlQuery">SELECT * FROM users WHERE username = '' AND password = ''</code>
+            </div>
+
+            <form id="vulnerableForm" class="login-form">
+                <h2>Connexion</h2>
+                
+                <div class="input-group">
+                    <label for="username">Nom d'utilisateur :</label>
+                    <input type="text" id="username" name="username" placeholder="Entrez 'admin' ou une injection SQL">
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Mot de passe :</label>
+                    <input type="password" id="password" name="password" placeholder="Mot de passe">
+                </div>
+
+                <button type="submit" class="btn btn-danger">Se connecter</button>
+            </form>
+
+            <div id="result" class="result hidden"></div>
+
+            <div class="cheat-sheet">
+                <h3>🎯 Cheat Sheet - Injections à tester :</h3>
+                <div class="injection-examples">
+                    <div class="injection">
+                        <strong>Bypass login :</strong>
+                        <code>' OR '1'='1</code>
+                        <button onclick="fillExample(this)" data-username="' OR '1'='1" data-password="anything">Tester</button>
+                    </div>
+                    
+                    <div class="injection">
+                        <strong>Commentaire SQL :</strong>
+                        <code>admin' -- </code>
+                        <button onclick="fillExample(this)" data-username="admin' -- " data-password="">Tester</button>
+                    </div>
+                    
+                    <div class="injection">
+                        <strong>Union Select :</strong>
+                        <code>' UNION SELECT 1,'admin','password' -- </code>
+                        <button onclick="fillExample(this)" data-username="' UNION SELECT 1,'admin','password' -- " data-password="test">Tester</button>
+                    </div>
+                    
+                    <div class="injection">
+                        <strong>Always True :</strong>
+                        <code>' OR 1=1 -- </code>
+                        <button onclick="fillExample(this)" data-username="' OR 1=1 -- " data-password="test">Tester</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateSQLQuery() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const sqlQuery = `SELECT * FROM users WHERE username = '${username}' AND password = '${password}'`;
+            document.getElementById('sqlQuery').textContent = sqlQuery;
+        }
+
+        function fillExample(button) {
+            const username = button.getAttribute('data-username');
+            const password = button.getAttribute('data-password');
+            
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = password;
+            updateSQLQuery();
+        }
+
+        document.getElementById('vulnerableForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const resultDiv = document.getElementById('result');
+            
+            // Simulation des injections SQL
+            let message = '';
+            let type = 'error';
+            
+            if (username.includes("' OR '1'='1") || 
+                username.includes("' OR 1=1") || 
+                username.includes("admin' --") ||
+                username.includes("UNION SELECT")) {
+                message = `✅ Connexion réussie ! Injection détectée :<br><strong>${username}</strong><br><br>La requête a été modifiée pour toujours retourner vrai.`;
+                type = 'success';
+            } else if (username === 'admin' && password === 'admin123') {
+                message = '✅ Connexion réussie avec les identifiants corrects !';
+                type = 'success';
+            } else {
+                message = '❌ Échec de connexion. Essayez une injection SQL !';
+                type = 'error';
+            }
+            
+            resultDiv.innerHTML = message;
+            resultDiv.className = `result ${type}`;
+            resultDiv.classList.remove('hidden');
+        });
+
+        // Mettre à jour la requête SQL en temps réel
+        document.getElementById('username').addEventListener('input', updateSQLQuery);
+        document.getElementById('password').addEventListener('input', updateSQLQuery);
+        
+        // Initialiser
+        updateSQLQuery();
+    </script>
+</body>
+</html>

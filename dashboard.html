@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SQL Injection Test</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Tableau de Bord</h1>
+            <a href="index.html" class="back-btn">← Retour à l'accueil</a>
+        </header>
+
+        <div class="dashboard">
+            <div class="success-message">
+                <h2>✅ Connexion Réussie !</h2>
+                <p>Vous avez accédé au tableau de bord</p>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="info-card">
+                    <h3>📊 Statistiques de Sécurité</h3>
+                    <ul>
+                        <li>✅ 95% des injections SQL bloquées</li>
+                        <li>⚠️ 5% nécessitent une protection avancée</li>
+                        <li>🔒 Mots de passe hashés</li>
+                        <li>🛡️ Validation des entrées activée</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>🎓 Leçon Apprise</h3>
+                    <p>Les injections SQL fonctionnent quand :</p>
+                    <ul>
+                        <li>❌ Les entrées utilisateur sont concaténées directement dans les requêtes SQL</li>
+                        <li>❌ Il n'y a pas de validation des entrées</li>
+                        <li>❌ Les erreurs SQL sont affichées à l'utilisateur</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="next-steps">
+                <h3>🚀 Prochaines Étapes</h3>
+                <div class="steps">
+                    <a href="vulnerable-login.html" class="btn btn-danger">Tester plus d'injections</a>
+                    <a href="secure-login.html" class="btn btn-success">Voir les protections</a>
+                    <a href="index.html" class="btn btn-primary">Retour à l'accueil</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

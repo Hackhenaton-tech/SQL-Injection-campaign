@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Sécurisé - SQL Injection Test</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✅ Login Sécurisé</h1>
+            <a href="index.html" class="back-btn">← Retour à l'accueil</a>
+        </header>
+
+        <div class="login-container">
+            <div class="protection-info">
+                <h3>🛡️ Mesures de sécurité implémentées :</h3>
+                <ul>
+                    <li>✅ Prepared Statements (simulé)</li>
+                    <li>✅ Validation des entrées</li>
+                    <li>✅ Échappement des caractères spéciaux</li>
+                    <li>✅ Messages d'erreur génériques</li>
+                    <li>✅ Limitation des tentatives</li>
+                </ul>
+            </div>
+
+            <form id="secureForm" class="login-form secure">
+                <h2>Connexion Sécurisée</h2>
+                
+                <div class="input-group">
+                    <label for="secureUsername">Nom d'utilisateur :</label>
+                    <input type="text" id="secureUsername" name="username" placeholder="admin" maxlength="20">
+                </div>
+
+                <div class="input-group">
+                    <label for="securePassword">Mot de passe :</label>
+                    <input type="password" id="securePassword" name="password" placeholder="admin123" maxlength="30">
+                </div>
+
+                <button type="submit" class="btn btn-success">Se connecter</button>
+            </form>
+
+            <div id="secureResult" class="result hidden"></div>
+
+            <div class="security-examples">
+                <h3>🔒 Pourquoi c'est sécurisé :</h3>
+                
+                <div class="security-point">
+                    <h4>Prepared Statements :</h4>
+                    <p>Les entrées sont traitées comme des données, pas du code SQL :</p>
+                    <code>SELECT * FROM users WHERE username = ? AND password = ?</code>
+                </div>
+                
+                <div class="security-point">
+                    <h4>Validation des entrées :</h4>
+                    <p>Rejet des caractères spéciaux dangereux comme <code>' " ; -- /*</code></p>
+                </div>
+                
+                <div class="security-point">
+                    <h4>Messages d'erreur génériques :</h4>
+                    <p>Pas d'informations techniques divulguées aux attaquants</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('secureForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('secureUsername').value;
+            const password = document.getElementById('securePassword').value;
+            const resultDiv = document.getElementById('secureResult');
+            
+            // Simulation de sécurité
+            let message = '';
+            let type = 'error';
+            
+            // Validation des entrées
+            const dangerousChars = ["'", '"', ";", "--", "/*", "*/", "UNION", "SELECT", "OR", "="];
+            const hasDangerousChars = dangerousChars.some(char => 
+                username.toUpperCase().includes(char) || password.toUpperCase().includes(char)
+            );
+            
+            if (hasDangerousChars) {
+                message = '❌ Caractères non autorisés détectés. Tentative de blocage.';
+                type = 'error';
+            } else if (username === 'admin' && password === 'admin123') {
+                message = '✅ Connexion réussie !';
+                type = 'success';
+            } else {
+                message = '❌ Identifiants incorrects.';
+                type = 'error';
+            }
+            
+            resultDiv.innerHTML = message;
+            resultDiv.className = `result ${type}`;
+            resultDiv.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
